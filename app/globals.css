@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-ink: #080808;
+  --color-white: #ffffff;
+  --color-violet: #8b5cf6;
+  --color-card: #171717;
+  --color-muted: #a1a1aa;
+  --color-line: #292929;
+  --color-transparent: transparent;
+  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
+}
+
+:root { color-scheme: dark; }
+body { background: #080808; color: #fff; font-family: var(--font-sans); overflow-x: clip; }
+::selection { background: #8b5cf6; color: #080808; }
+:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); }
+section[id] { scroll-margin-top: 5rem; }
+
+@utility btn { @apply rounded-lg inline-flex items-center justify-center gap-2 border px-6 py-3 text-sm font-semibold transition-colors; }
+@utility btn-primary { @apply btn border-violet bg-violet text-ink hover:border-white hover:bg-white; }
+@utility btn-ghost { @apply btn border-line text-white hover:border-violet; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .field { @apply rounded-lg placeholder:text-muted mt-2 w-full border border-line bg-ink px-4 py-3 text-white outline-none transition-colors focus:border-violet aria-[invalid=true]:border-white; }
+}
+
+.marker { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Solid-colour cards with an outline that lights up near the mouse (no gradients). */
+@layer components {
+  .accent-card { border-radius: 14px; position: relative; isolation: isolate; border: 1px solid color-mix(in srgb, var(--accent) 40%, #292929); background: color-mix(in srgb, var(--accent) 7%, #171717); transition: border-color .3s; }
+  .accent-card:hover { border-color: var(--accent); }
+  .follow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+  .follow::after { content: ""; position: absolute; left: var(--mx, 50%); top: var(--my, 50%); width: 180px; height: 180px; translate: -50% -50%; border: 1px solid var(--accent); scale: 0; opacity: 0; transition: scale .4s, opacity .4s; }
+  .accent-card:hover .follow::after { scale: 1; opacity: .35; }
+}
+.float { animation: float 4.5s ease-in-out infinite; }
+.spin-slow { animation: spin 18s linear infinite; }
+.marquee-track { animation: marquee 35s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes float { 50% { transform: translateY(-14px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (min-width: 1024px) and (min-height: 740px) { .stick { position: sticky; } }
+
+.bar-fill { transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.group:hover .bar-fill, .group:focus-visible .bar-fill { transform: scaleX(1); transition-delay: var(--d); }
+@media (hover: none) { .bar-fill { transform: scaleX(1); } }
