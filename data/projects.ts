@@ -24,24 +24,59 @@ export const projects: Project[] = [
     live: "",
     featured: true,
   },
-  {
-    name: "CloudPilot",
-    status: "In progress",
-    problem: "Hosting and managing virtual servers needs one clear place to work from.",
-    features: ["VPS hosting and management platform", "Built one feature per day: frontend, API integration and testing"],
-    work: "Full stack: Next.js frontend, Express APIs, MongoDB data layer and application architecture.",
-    tech: ["Next.js", "TypeScript", "Express", "MongoDB", "Better Auth", "Redis", "Socket.IO", "Docker"],
-    github: "",
-    live: "",
+
+
+{
+  name: "Cloud Storage Platform",
+  status: "In progress",
+  problem: "Storing and accessing files across different devices can be difficult without a centralized storage solution.",
+  features: [
+    "User authentication and account management",
+    "Upload and store files securely",
+    "View and download uploaded files",
+    "Create and manage folders",
+    "Delete unwanted files",
+    "Simple and user-friendly dashboard"
+  ],
+  work: "Full stack development involving frontend design, backend APIs, file upload handling, storage management and database integration.",
+  tech: [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB"
+  ],
+  github: "",
+  live: "",
+},
+
+
+ 
+{
+  name: "ResourcesHub - Educational Resource Platform",
+  status: "Completed",
+  problem: "Students often struggle to find study materials and academic resources in one organized place.",
+  features: [
+    "User registration and login",
+    "Organized study resources by categories",
+    "Access to educational materials and useful links",
+    "Dedicated pages for different subjects",
+    "Admin panel to add and manage resources",
+    "Responsive and user-friendly interface",
+    "Contact form for user queries"
+  ],
+  work: "Full stack development involving user authentication, resource management, category-based navigation, frontend design and backend integration.",
+  tech: [
+    "React",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "JavaScript",
+    "Tailwind CSS",
+  ],
+  github: "https://github.com/abhisoftdev548-sudo/ResourceHub",
+  live: "https://resourceshub.onrender.com/",
   },
-  {
-    name: "DSA Preparation Platform",
-    status: "In progress",
-    problem: "DSA preparation material is scattered across many places.",
-    features: ["Planned: practice sheets and quizzes", "Planned: mock tests and study plans", "Planned: resources and admin dashboard"],
-    work: "Full stack MERN application: React interface, Node.js and Express backend, MongoDB.",
-    tech: ["MongoDB", "Express", "React", "Node.js"],
-    github: "",
-    live: "",
-  },
+
 ];
