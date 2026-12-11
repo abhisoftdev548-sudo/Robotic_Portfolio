@@ -13,8 +13,8 @@ function visible(hex: string) {
 // Remove anything you don't use; add icons from https://simpleicons.org
 export const stack = [
   { title: "Frontend Development", items: [siReact, siNextdotjs, siTailwindcss, siHtml5, siCss] },
-  { title: "Backend Development", items: [siNodedotjs, siExpress, siSocketdotio, siBetterauth, siGoogleappsscript] },
-  { title: "Databases", items: [siMongodb, siMongoose, siRedis] },
+  { title: "Backend Development", items: [siNodedotjs, siExpress] },
+  { title: "Databases", items: [siMongodb, siMongoose] },
   { title: "Programming Languages", items: [siCplusplus, siJavascript, siTypescript] },
-  { title: "Tools & Technologies", items: [siGit, siGithub, siDocker, siPostman] },
+  { title: "Tools & Technologies", items: [siGit, siGithub, siPostman] },
 ].map((c) => ({ ...c, items: c.items.map((i) => ({ name: i.title, path: i.path, color: visible(i.hex) })) }));
